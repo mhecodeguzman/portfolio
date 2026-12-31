@@ -277,17 +277,41 @@ var sections = navLinks
   .map(function (a) { return document.querySelector(a.getAttribute('href')); })
   .filter(Boolean);
 
-if ('IntersectionObserver' in window && sections.length) {
-  var spy = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      navLinks.forEach(function (a) {
-        a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
-      });
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
+if (sections.length) {
+  /* Pick the section whose top has most recently passed a line a third of the
+     way down the viewport. Deterministic: on every scroll exactly one section
+     wins, so the highlight can never be left behind on the previous link. */
+  var spyTicking = false;
 
-  sections.forEach(function (sec) { spy.observe(sec); });
+  function markActive() {
+    spyTicking = false;
+    var line = window.scrollY + window.innerHeight * 0.33;
+    var current = null;
+
+    sections.forEach(function (sec) {
+      if (sec.offsetTop <= line) current = sec;
+    });
+
+    // at the very bottom the last section may never reach the line
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+      current = sections[sections.length - 1];
+    }
+
+    var id = current ? '#' + current.id : null;
+    navLinks.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === id);
+    });
+  }
+
+  function onSpyScroll() {
+    if (spyTicking) return;
+    spyTicking = true;
+    window.requestAnimationFrame(markActive);
+  }
+
+  window.addEventListener('scroll', onSpyScroll, { passive: true });
+  window.addEventListener('resize', onSpyScroll);
+  markActive();
 }
 
 /* ------------------------------------------------------------
@@ -319,4 +343,144 @@ panels.forEach(function (d) {
       if (c) c.classList.remove('expanded');
     });
   });
+});
+
+
+/* ---------- project documentation carousel ----------
+   Arrows, keyboard and touch swipe. Each project ships four slides; a slide
+   whose file is not in images/ yet shows the filename it is waiting for, so
+   pictures can be added without touching the markup. Set HIDE_EMPTY_SLOTS
+   to true to drop empty slides instead — a gallery with none left removes
+   itself, so a project with no documentation shows nothing at all. */
+var HIDE_EMPTY_SLOTS = false;
+
+document.querySelectorAll('.gal').forEach(function (gal) {
+  var view  = gal.querySelector('.gal-view');
+  var track = gal.querySelector('.gal-track');
+  var count = gal.querySelector('.gal-count');
+  var prev  = gal.querySelector('.gal-prev');
+  var next  = gal.querySelector('.gal-next');
+  var index = 0;
+
+  function slides() { return track.querySelectorAll('figure'); }
+
+  /* The frame starts 16:9 so it has height before anything loads, then
+     takes the shape of its own pictures: a near-square dashboard capture
+     would otherwise sit letterboxed inside a widescreen frame, rendering
+     barely half as wide. Clamped so nothing becomes a tower. */
+  var ratio = null;
+  function fitFrame(img) {
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    var r = img.naturalWidth / img.naturalHeight;
+    if (ratio === null || r < ratio) {
+      ratio = Math.min(Math.max(r, 0.85), 2.2);
+      view.style.aspectRatio = ratio.toFixed(4) + ' / 1';
+    }
+  }
+
+  function show(i) {
+    var n = slides().length;
+    if (!n) return;
+    index = (i + n) % n;                       // wraps both ways
+    track.style.transform = 'translateX(' + (-index * 100) + '%)';
+    count.textContent = (index + 1) + ' / ' + n;
+    var one = n < 2;
+    prev.disabled = one;
+    next.disabled = one;
+    gal.querySelector('.gal-nav').style.display = one ? 'none' : '';
+  }
+
+  /* A slide with no file behind it. Once every slide has settled, a
+     gallery that got at least one real picture drops its empty slots: a
+     project part-way through documenting shows only what exists, while a
+     project with nothing yet still shows the filenames it is waiting for. */
+  var pending = slides().length;
+  var anyLoaded = false;
+
+  function settle() {
+    pending -= 1;
+    if (pending > 0) return;
+    if (anyLoaded) {
+      track.querySelectorAll('figure.empty').forEach(function (f) { f.remove(); });
+    }
+    if (!slides().length) { gal.remove(); return; }
+    show(0);
+  }
+
+  slides().forEach(function (fig) {
+    var img = fig.querySelector('img');
+    if (!img) { settle(); return; }
+
+    /* .png is the default name; a .jpg of the same name is tried before
+       the slot is called empty, so either format can be dropped in */
+    var triedJpg = false;
+
+    function empty() {
+      if (!triedJpg && /\.png$/i.test(img.getAttribute('src') || '')) {
+        triedJpg = true;
+        var jpg = img.getAttribute('src').replace(/\.png$/i, '.jpg');
+        fig.setAttribute('data-file', jpg);
+        img.setAttribute('src', jpg);
+        return;
+      }
+      if (HIDE_EMPTY_SLOTS) { fig.remove(); settle(); return; }
+      fig.classList.add('empty');
+      fig.innerHTML = '<span><b>Documentation</b>' + (fig.getAttribute('data-file') || '') + '</span>';
+      settle();
+    }
+
+    function ok() { anyLoaded = true; fitFrame(img); settle(); }
+
+    img.addEventListener('error', empty);
+    img.addEventListener('load', ok);
+    if (img.complete) { img.naturalWidth ? ok() : empty(); }
+  });
+
+  prev.addEventListener('click', function () { show(index - 1); });
+  next.addEventListener('click', function () { show(index + 1); });
+
+  gal.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft')  { show(index - 1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { show(index + 1); e.preventDefault(); }
+  });
+
+  /* swipe. 40px is past an accidental drag but short of a deliberate scroll */
+  var x0 = null, y0 = null;
+  track.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
+  track.addEventListener('pointerup', function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0, dy = e.clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+    x0 = y0 = null;
+  });
+  track.addEventListener('pointercancel', function () { x0 = y0 = null; });
+
+  show(0);
+});
+
+/* ---------- technology chips ----------
+   Chips ship as plain text. For each one we look for images/icons/<slug>.svg
+   and then .png, off-DOM, and only insert the logo once it has actually
+   loaded, so a missing file can never leave a broken-image box on the page.
+   Drop a logo named after the chip's data-ico value into images/icons/ and
+   it appears; chips with no file stay text-only. */
+document.querySelectorAll('.tech[data-ico]').forEach(function (chip) {
+  var base = 'images/icons/' + chip.getAttribute('data-ico');
+  var exts = ['.svg', '.png'];
+  (function tryNext(i) {
+    if (i >= exts.length) return;
+    var src = base + exts[i];
+    var probe = new Image();
+    probe.onload = function () {
+      if (!probe.naturalWidth) { tryNext(i + 1); return; }
+      var img = document.createElement('img');
+      img.className = 'tech-ico';
+      img.src = src;
+      img.alt = '';
+      chip.insertBefore(img, chip.firstChild);
+      chip.classList.add('has-ico');
+    };
+    probe.onerror = function () { tryNext(i + 1); };
+    probe.src = src;
+  })(0);
 });

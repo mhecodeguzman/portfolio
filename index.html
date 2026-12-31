@@ -12,7 +12,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 
 <!-- Sets the theme before the page paints, so there is no flash of the wrong one. -->
@@ -119,21 +119,41 @@
           <summary>Read More</summary>
           <div class="deep">
             <p>Four standard tests — Worth 4 Dot, Ishihara, Landolt-C and Duochrome — run inside one headset.
-              We use the Landolt-C rather than the Snellen chart because Snellen asks you to read letters, which
+              The Landolt-C is used rather than the Snellen chart because Snellen
+              requires reading letters, which
               excludes young children and anyone unfamiliar with the alphabet: a large share of the
               people an accessible screening tool is meant to reach.</p>
             <p>Design defended. Build and clinical validation are in progress, checked against a phoropter and
-              autorefractor at a local optical clinic. I lead a four-member team and write the Unity and C#
-              implementation.</p>
+              autorefractor at a local optical clinic.</p>
 
-            <!-- The capstone paper goes here once the final defense is done. Save the PDF as
-                 docs/vrision-capstone.pdf, then delete this comment and the two lines around
-                 the paragraph below to switch the link on.
-            <p class="paper">
-              <a href="docs/vrision-capstone.pdf" target="_blank" rel="noopener">Technical Paper (PDF) &#8599;</a>
-            </p>
-            -->
-          </div>
+            <!-- Documentation. Drop files into images/ named vrision-1.png
+                 through vrision-4.png; they fill the slides in order. -->
+            <div class="gal">
+              <p class="label">Documentation</p>
+              <div class="gal-view">
+                <div class="gal-track">
+                <figure data-file="images/vrision-1.png">
+                  <img src="images/vrision-1.png" alt="VRISION &mdash; documentation 1">
+                </figure>
+                <figure data-file="images/vrision-2.png">
+                  <img src="images/vrision-2.png" alt="VRISION &mdash; documentation 2">
+                </figure>
+                <figure data-file="images/vrision-3.png">
+                  <img src="images/vrision-3.png" alt="VRISION &mdash; documentation 3">
+                </figure>
+                <figure data-file="images/vrision-4.png">
+                  <img src="images/vrision-4.png" alt="VRISION &mdash; documentation 4">
+                </figure>
+                </div>
+              </div>
+              <p class="gal-hint">Click an image to open it full size</p>
+              <div class="gal-nav">
+                <button type="button" class="gal-btn gal-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="gal-count"></span>
+                <button type="button" class="gal-btn gal-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+            </div>
+</div>
         </details>
       </article>
 
@@ -146,7 +166,7 @@
         <p>A hybrid LSTM that predicts year-end academic risk from a student's first three quarters. A
           sequential branch reads the quarterly record while a parallel dense branch handles attributes that
           do not change over time. The final quarter is withheld from every input and used only to derive the
-          label, so the model never sees the outcome it predicts. Led across an eleven-person team.</p>
+          label, so the model never sees the outcome it predicts.</p>
         <p class="stack">TensorFlow · Keras · LSTM · scikit-learn · pandas · NumPy</p>
 
         <details>
@@ -158,10 +178,34 @@
             <p>The dataset is synthetic, so this is evidence about the method rather than about real
               students.</p>
 
-            <p class="paper">
-              <a href="docs/early-academic-risk-prediction-paper.pdf" target="_blank" rel="noopener">Technical Paper (PDF) &#8599;</a>
-            </p>
-          </div>
+            <!-- Documentation. Drop files into images/ named risk-prediction-1.png
+                 through risk-prediction-4.png; they fill the slides in order. -->
+            <div class="gal">
+              <p class="label">Documentation</p>
+              <div class="gal-view">
+                <div class="gal-track">
+                <figure data-file="images/risk-prediction-1.png">
+                  <img src="images/risk-prediction-1.png" alt="Early Academic Risk Prediction &mdash; documentation 1">
+                </figure>
+                <figure data-file="images/risk-prediction-2.png">
+                  <img src="images/risk-prediction-2.png" alt="Early Academic Risk Prediction &mdash; documentation 2">
+                </figure>
+                <figure data-file="images/risk-prediction-3.png">
+                  <img src="images/risk-prediction-3.png" alt="Early Academic Risk Prediction &mdash; documentation 3">
+                </figure>
+                <figure data-file="images/risk-prediction-4.png">
+                  <img src="images/risk-prediction-4.png" alt="Early Academic Risk Prediction &mdash; documentation 4">
+                </figure>
+                </div>
+              </div>
+              <p class="gal-hint">Click an image to open it full size</p>
+              <div class="gal-nav">
+                <button type="button" class="gal-btn gal-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="gal-count"></span>
+                <button type="button" class="gal-btn gal-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+            </div>
+</div>
         </details>
       </article>
 
@@ -185,7 +229,35 @@
               no matter how accurate the model underneath it is.</p>
             <p>The inference layer holds no interface code, so the decision logic can be tested without a camera
               or a window, and entry rules live in a policy file that can be changed without touching code.</p>
-          </div>
+
+            <!-- Documentation. Drop files into images/ named footwear-1.png
+                 through footwear-4.png; they fill the slides in order. -->
+            <div class="gal">
+              <p class="label">Documentation</p>
+              <div class="gal-view">
+                <div class="gal-track">
+                <figure data-file="images/footwear-1.png">
+                  <img src="images/footwear-1.png" alt="Footwear Detection System &mdash; documentation 1">
+                </figure>
+                <figure data-file="images/footwear-2.png">
+                  <img src="images/footwear-2.png" alt="Footwear Detection System &mdash; documentation 2">
+                </figure>
+                <figure data-file="images/footwear-3.png">
+                  <img src="images/footwear-3.png" alt="Footwear Detection System &mdash; documentation 3">
+                </figure>
+                <figure data-file="images/footwear-4.png">
+                  <img src="images/footwear-4.png" alt="Footwear Detection System &mdash; documentation 4">
+                </figure>
+                </div>
+              </div>
+              <p class="gal-hint">Click an image to open it full size</p>
+              <div class="gal-nav">
+                <button type="button" class="gal-btn gal-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="gal-count"></span>
+                <button type="button" class="gal-btn gal-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+            </div>
+</div>
         </details>
 
         <p class="card-links"><a href="https://github.com/mhecodeguzman/footwear-detection-system" target="_blank" rel="noopener">View on GitHub ↗</a></p>
@@ -196,7 +268,7 @@
         <span class="num">04</span>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13v4M12 12v5M16 14v3"/></svg></span>
         <p class="cat">Data Engineering · Cognate Elective</p>
-        <h3>Smart Education Analytics Dashboard</h3>
+        <h3>Smart Education Analytics</h3>
         <p>An end-to-end analytics platform that runs from data generation through ETL, model training and
           serving on a single command, and reproduces exactly because the generator is seeded. A Random
           Forest classifier is exposed two ways — a REST API and an interactive dashboard — over a
@@ -207,15 +279,45 @@
           <summary>Read More</summary>
           <div class="deep">
             <p>Precision on the at-risk class is high — when the model flags someone it is almost always right —
-              but recall is the number I would fix next. Catching three quarters of at-risk students is not
+              but recall is the weaker number. Catching three quarters of at-risk students is not
               enough for an early-warning tool; class weighting and a tuned decision threshold are the obvious
               step, trading some of that precision for coverage.</p>
             <p>The dataset is synthetic. No real student records appear anywhere in the repository.</p>
 
-            <p class="paper">
-              <a href="docs/smart-education-analytics-paper.pdf" target="_blank" rel="noopener">Technical Paper (PDF) &#8599;</a>
-            </p>
-          </div>
+            <!-- Documentation. Drop files into images/ named analytics-1.png
+                 through analytics-6.png; they fill the slides in order. -->
+            <div class="gal">
+              <p class="label">Documentation</p>
+              <div class="gal-view">
+                <div class="gal-track">
+                <figure data-file="images/analytics-1.png">
+                  <img src="images/analytics-1.png" alt="Smart Education Analytics Dashboard &mdash; documentation 1">
+                </figure>
+                <figure data-file="images/analytics-2.png">
+                  <img src="images/analytics-2.png" alt="Smart Education Analytics Dashboard &mdash; documentation 2">
+                </figure>
+                <figure data-file="images/analytics-3.png">
+                  <img src="images/analytics-3.png" alt="Smart Education Analytics Dashboard &mdash; documentation 3">
+                </figure>
+                <figure data-file="images/analytics-4.png">
+                  <img src="images/analytics-4.png" alt="Smart Education Analytics Dashboard &mdash; documentation 4">
+                </figure>
+                <figure data-file="images/analytics-5.png">
+                  <img src="images/analytics-5.png" alt="Smart Education Analytics Dashboard &mdash; documentation 5">
+                </figure>
+                <figure data-file="images/analytics-6.png">
+                  <img src="images/analytics-6.png" alt="Smart Education Analytics Dashboard &mdash; documentation 6">
+                </figure>
+                </div>
+              </div>
+              <p class="gal-hint">Click an image to open it full size</p>
+              <div class="gal-nav">
+                <button type="button" class="gal-btn gal-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="gal-count"></span>
+                <button type="button" class="gal-btn gal-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+            </div>
+</div>
         </details>
 
         <p class="card-links"><a href="https://github.com/mhecodeguzman/smart-education-analytics" target="_blank" rel="noopener">View on GitHub ↗</a></p>
@@ -229,13 +331,13 @@
         <h3>WasteSync</h3>
         <p>A dual-microcontroller waste segregation system. One controller handles sensing, classification
           and servo actuation; the second drives the display, indicators and a dashboard served from its own
-          access point. I wrote the sensing and classification firmware.</p>
+          access point.</p>
         <p class="stack">ESP32 · C++ · UART · SPI · I²C · Arduino · Sensor Fusion</p>
 
         <details>
           <summary>Read More</summary>
           <div class="deep">
-            <p>I wrote the sensing and classification half. The decision is made on the median of several
+            <p>The decision is made on the median of several
               readings rather than a single sample, because a wet surface gives a noisy signal and one spike
               should not route an item. A full compartment blocks its own route.</p>
             <p>Two microcontrollers that disagree about state are worse than one, so every packet carries a CRC,
@@ -245,10 +347,34 @@
             <p>The water sensor measures relative wetness. It does not determine whether something is
               biodegradable.</p>
 
-            <p class="paper">
-              <a href="docs/wastesync-technical-paper.pdf" target="_blank" rel="noopener">Technical Paper (PDF) &#8599;</a>
-            </p>
-          </div>
+            <!-- Documentation. Drop files into images/ named wastesync-1.png
+                 through wastesync-4.png; they fill the slides in order. -->
+            <div class="gal">
+              <p class="label">Documentation</p>
+              <div class="gal-view">
+                <div class="gal-track">
+                <figure data-file="images/wastesync-1.png">
+                  <img src="images/wastesync-1.png" alt="WasteSync &mdash; documentation 1">
+                </figure>
+                <figure data-file="images/wastesync-2.png">
+                  <img src="images/wastesync-2.png" alt="WasteSync &mdash; documentation 2">
+                </figure>
+                <figure data-file="images/wastesync-3.png">
+                  <img src="images/wastesync-3.png" alt="WasteSync &mdash; documentation 3">
+                </figure>
+                <figure data-file="images/wastesync-4.png">
+                  <img src="images/wastesync-4.png" alt="WasteSync &mdash; documentation 4">
+                </figure>
+                </div>
+              </div>
+              <p class="gal-hint">Click an image to open it full size</p>
+              <div class="gal-nav">
+                <button type="button" class="gal-btn gal-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="gal-count"></span>
+                <button type="button" class="gal-btn gal-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+            </div>
+</div>
         </details>
       </article>
 
@@ -271,10 +397,45 @@
               routes are generated at import time from a single catalogue mapping, with closures capturing the
               right data per iteration.</p>
 
-            <p class="paper">
-              <a href="docs/inventolab-technical-paper.pdf" target="_blank" rel="noopener">Technical Paper (PDF) &#8599;</a>
-            </p>
-          </div>
+            <!-- Documentation. Drop files into images/ named inventolab-1.png
+                 through inventolab-7.png; they fill the slides in order. -->
+            <div class="gal">
+              <p class="label">Documentation</p>
+              <div class="gal-view">
+                <div class="gal-track">
+                <figure data-file="images/inventolab-1.png">
+                  <img src="images/inventolab-1.png" alt="InventoLab &mdash; documentation 1">
+                </figure>
+                <figure data-file="images/inventolab-2.png">
+                  <img src="images/inventolab-2.png" alt="InventoLab &mdash; documentation 2">
+                </figure>
+                <figure data-file="images/inventolab-3.png">
+                  <img src="images/inventolab-3.png" alt="InventoLab &mdash; documentation 3">
+                </figure>
+                <figure data-file="images/inventolab-4.png">
+                  <img src="images/inventolab-4.png" alt="InventoLab &mdash; documentation 4">
+                </figure>
+                <figure data-file="images/inventolab-5.png">
+                  <img src="images/inventolab-5.png" alt="InventoLab &mdash; documentation 5">
+                </figure>
+                <figure data-file="images/inventolab-6.png">
+                  <img src="images/inventolab-6.png" alt="InventoLab &mdash; documentation 6">
+                </figure>
+                <figure data-file="images/inventolab-7.png">
+                  <img src="images/inventolab-7.png" alt="InventoLab &mdash; documentation 7">
+                </figure>
+                </div>
+              </div>
+              <p class="gal-hint">Click an image to open it full size</p>
+              <div class="gal-nav">
+                <button type="button" class="gal-btn gal-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="gal-count"></span>
+                <button type="button" class="gal-btn gal-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+              <p class="gal-note">Several laboratory photographs and item images no longer load. They were
+                linked from external sources that have since taken them down, which leaves some cards blank.</p>
+            </div>
+</div>
         </details>
 
         <p class="card-links"><a href="https://github.com/mhecodeguzman/inventolab" target="_blank" rel="noopener">View on GitHub ↗</a></p>
@@ -299,10 +460,48 @@
               routes across fifteen templates cover registration, authentication, programme selection,
               evaluation and password management.</p>
 
-            <p class="paper">
-              <a href="docs/pathfinder-technical-paper.pdf" target="_blank" rel="noopener">Technical Paper (PDF) &#8599;</a>
-            </p>
-          </div>
+            <!-- Documentation. Drop files into images/ named pathfinder-1.png
+                 through pathfinder-8.png; they fill the slides in order. -->
+            <div class="gal">
+              <p class="label">Documentation</p>
+              <div class="gal-view">
+                <div class="gal-track">
+                <figure data-file="images/pathfinder-1.png">
+                  <img src="images/pathfinder-1.png" alt="PathFinder &mdash; documentation 1">
+                </figure>
+                <figure data-file="images/pathfinder-2.png">
+                  <img src="images/pathfinder-2.png" alt="PathFinder &mdash; documentation 2">
+                </figure>
+                <figure data-file="images/pathfinder-3.png">
+                  <img src="images/pathfinder-3.png" alt="PathFinder &mdash; documentation 3">
+                </figure>
+                <figure data-file="images/pathfinder-4.png">
+                  <img src="images/pathfinder-4.png" alt="PathFinder &mdash; documentation 4">
+                </figure>
+                <figure data-file="images/pathfinder-5.png">
+                  <img src="images/pathfinder-5.png" alt="PathFinder &mdash; documentation 5">
+                </figure>
+                <figure data-file="images/pathfinder-6.png">
+                  <img src="images/pathfinder-6.png" alt="PathFinder &mdash; documentation 6">
+                </figure>
+                <figure data-file="images/pathfinder-7.png">
+                  <img src="images/pathfinder-7.png" alt="PathFinder &mdash; documentation 7">
+                </figure>
+                <figure data-file="images/pathfinder-8.png">
+                  <img src="images/pathfinder-8.png" alt="PathFinder &mdash; documentation 8">
+                </figure>
+                </div>
+              </div>
+              <p class="gal-hint">Click an image to open it full size</p>
+              <div class="gal-nav">
+                <button type="button" class="gal-btn gal-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="gal-count"></span>
+                <button type="button" class="gal-btn gal-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+              <p class="gal-note">The background image on several pages no longer loads. It was linked from an
+                external source that has since taken it down, which leaves those pages plain white.</p>
+            </div>
+</div>
         </details>
 
         <p class="card-links"><a href="https://github.com/mhecodeguzman/pathfinder" target="_blank" rel="noopener">View on GitHub ↗</a></p>
@@ -317,6 +516,44 @@
         <p>A hand-fabricated tester for Ethernet cable continuity and conductor order. Designed, drafted and
           etched end to end as a team project, covering schematic design, board layout and assembly.</p>
         <p class="stack">Circuit Design · AutoCAD · PCB Layout and Etching · Soldering</p>
+
+        <details>
+          <summary>Read More</summary>
+          <div class="deep">
+            <!-- Write-up goes here. Add one or two <p> paragraphs above the screenshots:
+                 what the tester does, how you approached the board, what you learned.
+                 Everything else on this page is drawn from your own documents, so this
+                 is the one card still waiting on your words. -->
+
+            <!-- Documentation. Drop files into images/ named lan-checker-1.png
+                 through lan-checker-4.png; they fill the slides in order. -->
+            <div class="gal">
+              <p class="label">Documentation</p>
+              <div class="gal-view">
+                <div class="gal-track">
+                <figure data-file="images/lan-checker-1.png">
+                  <img src="images/lan-checker-1.png" alt="DIY Ethernet LAN Cable Checker &mdash; documentation 1">
+                </figure>
+                <figure data-file="images/lan-checker-2.png">
+                  <img src="images/lan-checker-2.png" alt="DIY Ethernet LAN Cable Checker &mdash; documentation 2">
+                </figure>
+                <figure data-file="images/lan-checker-3.png">
+                  <img src="images/lan-checker-3.png" alt="DIY Ethernet LAN Cable Checker &mdash; documentation 3">
+                </figure>
+                <figure data-file="images/lan-checker-4.png">
+                  <img src="images/lan-checker-4.png" alt="DIY Ethernet LAN Cable Checker &mdash; documentation 4">
+                </figure>
+                </div>
+              </div>
+              <p class="gal-hint">Click an image to open it full size</p>
+              <div class="gal-nav">
+                <button type="button" class="gal-btn gal-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="gal-count"></span>
+                <button type="button" class="gal-btn gal-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+            </div>
+</div>
+        </details>
       </article>
 
       <!-- ---------------- 09 FACE RECOGNITION ---------------- -->
@@ -324,11 +561,10 @@
         <span class="num">09</span>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M9 10h.01M15 10h.01"/><path d="M9.5 14.5a3.5 3.5 0 0 0 5 0"/></svg></span>
         <p class="cat">Computer Vision · First-Year Project</p>
-        <h3>Face Recognition and Attendance Tracker System</h3>
+        <h3>IDentifyMe</h3>
         <p>A desktop biometric enrolment and identification system. A student is enrolled from a multi-frame
           capture of their face, and later recognition resolves to their complete record rather than an
-          identifier alone, with age and gender estimated from the same capture. My concept, built in first
-          year, and where the computer vision thread started.</p>
+          identifier alone, with age and gender estimated from the same capture.</p>
         <p class="stack">Python · OpenCV · Tkinter</p>
 
         <details>
@@ -337,8 +573,41 @@
             <p>Enrolment captures roughly 300 images of one face before the profile is built. The quantity is
               the point: a handful of frames gives too little variation in angle and lighting for recognition to
               hold up afterwards.</p>
-            <p>This was a first-year project and the concept was mine. It is the first computer vision work on this page.</p>
-          </div>
+
+            <!-- Documentation. Drop files into images/ named face-recognition-1.png
+                 through face-recognition-6.png; they fill the slides in order. -->
+            <div class="gal">
+              <p class="label">Documentation</p>
+              <div class="gal-view">
+                <div class="gal-track">
+                <figure data-file="images/face-recognition-1.png">
+                  <img src="images/face-recognition-1.png" alt="IDentifyMe: Face Recognition and Attendance Tracker System &mdash; documentation 1">
+                </figure>
+                <figure data-file="images/face-recognition-2.png">
+                  <img src="images/face-recognition-2.png" alt="IDentifyMe: Face Recognition and Attendance Tracker System &mdash; documentation 2">
+                </figure>
+                <figure data-file="images/face-recognition-3.png">
+                  <img src="images/face-recognition-3.png" alt="IDentifyMe: Face Recognition and Attendance Tracker System &mdash; documentation 3">
+                </figure>
+                <figure data-file="images/face-recognition-4.png">
+                  <img src="images/face-recognition-4.png" alt="IDentifyMe: Face Recognition and Attendance Tracker System &mdash; documentation 4">
+                </figure>
+                <figure data-file="images/face-recognition-5.png">
+                  <img src="images/face-recognition-5.png" alt="IDentifyMe: Face Recognition and Attendance Tracker System &mdash; documentation 5">
+                </figure>
+                <figure data-file="images/face-recognition-6.png">
+                  <img src="images/face-recognition-6.png" alt="IDentifyMe: Face Recognition and Attendance Tracker System &mdash; documentation 6">
+                </figure>
+                </div>
+              </div>
+              <p class="gal-hint">Click an image to open it full size</p>
+              <div class="gal-nav">
+                <button type="button" class="gal-btn gal-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="gal-count"></span>
+                <button type="button" class="gal-btn gal-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+            </div>
+</div>
         </details>
       </article>
 
@@ -369,15 +638,14 @@
         that explicitly. Where a paper exists, it is linked on the project card.</p>
       </div>
     <aside class="about-side">
-      <img class="portrait" src="images/portrait.png" alt="Mheco R. De Guzman">
-      <p class="whoami">
-        <strong>Mheco R. De Guzman</strong>
-        <span>Computer Engineering Student</span>
-      </p>
-      <dl class="facts">
-        <dt>Based In</dt><dd>Batangas City, Philippines</dd>
-        <dt>Currently</dt><dd>BS Computer Engineering<br>Batangas State University – The National Engineering University</dd>
-      </dl>
+      <!-- Lanyard ID card. The tilt follows the pointer; see script.js. -->
+      <figure class="snap">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="snap-photo">
+          <img src="images/portrait.png" alt="Mheco R. De Guzman">
+        </div>
+        <figcaption><span class="prompt">&gt;</span> Mheco R. De Guzman</figcaption>
+      </figure>
     </aside>
   </div>
 </section>
@@ -396,34 +664,34 @@
       <li><span class="when">2025 – Present</span><div><strong>Project Leader · Undergraduate Capstone Design Project</strong><span>VRISION: A Virtual Reality-Based Preliminary Visual Impairment Screening and Analysis System</span></div></li>
       <li><span class="when">2023 – Present</span><div><strong>Lead Presenter</strong><span>Project Defenses and Technical Demonstrations</span></div></li>
       <li><span class="when">A.Y. 2026 – 2027</span><div><strong>Team Leader · Embedded Systems</strong><span>WasteSync: An ESP32-Based Smart Waste Segregation System with Automated Control and Real-Time Monitoring</span></div></li>
-      <li><span class="when">A.Y. 2026 – 2027</span><div><strong>Team Leader · CpEE 403: Cognate Elective 3</strong><span>Deep Learning-Based Early Academic Risk Prediction System Using Quarterly Student Performance for Grades 7–12 in Batangas City</span></div></li>
-      <li><span class="when">A.Y. 2026 – 2027</span><div><strong>Team Leader · CpE 426: CpE Drafting and Design</strong><span>DIY Ethernet LAN Cable Checker</span></div></li>
-      <li><span class="when">A.Y. 2025 – 2026</span><div><strong>Team Leader · CpEE 402: Cognate Elective 2</strong><span>Smart Education Analytics Dashboard – Batangas City</span></div></li>
+      <li><span class="when">A.Y. 2026 – 2027</span><div><strong>Team Leader · Cognate Elective 3</strong><span>Deep Learning-Based Early Academic Risk Prediction System Using Quarterly Student Performance for Grades 7–12 in Batangas City</span></div></li>
+      <li><span class="when">A.Y. 2026 – 2027</span><div><strong>Team Leader · CpE Drafting and Design</strong><span>DIY Ethernet LAN Cable Checker</span></div></li>
+      <li><span class="when">A.Y. 2025 – 2026</span><div><strong>Team Leader · Cognate Elective 2</strong><span>Smart Education Analytics Dashboard – Batangas City</span></div></li>
       <li><span class="when">A.Y. 2025 – 2026</span><div><strong>Team Leader · Digital Signal Processing</strong><span>Footwear Detection System</span></div></li>
-      <li><span class="when">A.Y. 2024 – 2025</span><div><strong>Team Leader · CpE 404: Programming Logic and Design</strong><span>PathFinder</span></div></li>
+      <li><span class="when">A.Y. 2024 – 2025</span><div><strong>Team Leader · Programming Logic and Design</strong><span>PathFinder</span></div></li>
       <li><span class="when">A.Y. 2024 – 2025</span><div><strong>Team Leader · Object-Oriented Programming</strong><span>InventoLab: Smart Laboratory Equipment Management System</span></div></li>
-      <li><span class="when">A.Y. 2023 – 2024</span><div><strong>Project Proponent and Co-Leader · ENGG 401: Introduction to Engineering</strong><span>Face Recognition and Attendance Tracker System</span></div></li>
+      <li><span class="when">A.Y. 2023 – 2024</span><div><strong>Project Proponent and Co-Leader · Introduction to Engineering</strong><span>IDentifyMe: Face Recognition and Attendance Tracker System</span></div></li>
     </ul>
 
     <div class="affil">
       <p class="label">Affiliations</p>
       <div class="grid orgs">
         <div class="org">
-          <span class="ico sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/><path d="M9 11h.01M15 11h.01"/></svg></span>
+          <span class="ico sm seal sq"><img src="images/icons/cursor.png" alt="CURSOR organization logo"></span>
           <div>
             <p class="strong">Computer Engineering Students' Organization (CURSOR)</p>
             <p class="muted">Member · 2023 – Present</p>
           </div>
         </div>
         <div class="org">
-          <span class="ico sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg></span>
+          <span class="ico sm seal"><img src="images/icons/icpep.png" alt="ICpEP seal"></span>
           <div>
             <p class="strong">Institute of Computer Engineers of the Philippines (ICpEP)</p>
             <p class="muted">Student Member · 2025 – Present</p>
           </div>
         </div>
         <div class="org">
-          <span class="ico sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.5 4M17 6h2.5a2.5 2.5 0 0 1-2.5 4"/><path d="M10 14h4M9 20h6M12 14v6"/></svg></span>
+          <span class="ico sm seal sq"><img src="images/icons/cursor.png" alt="CURSOR organization logo"></span>
           <div>
             <p class="strong">CpElympics 4.0 — 1 vs. 100 Battle of the Brains</p>
             <p class="muted">Participant · 2025 – 2026</p>
@@ -449,67 +717,102 @@
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
         <p class="cat">Languages</p>
         <h3>Programming</h3>
-        <p>Python · C · C++ · C# · SQL · MATLAB · JavaScript · HTML5 · CSS3</p>
+                  <div class="techs">
+            <span class="tech" data-ico="python">Python</span>
+            <span class="tech" data-ico="c">C</span>
+            <span class="tech" data-ico="cpp">C++</span>
+            <span class="tech" data-ico="csharp">C#</span>
+            <span class="tech" data-ico="sql">SQL</span>
+            <span class="tech" data-ico="matlab">MATLAB</span>
+            <span class="tech" data-ico="javascript">JavaScript</span>
+            <span class="tech" data-ico="html5">HTML5</span>
+            <span class="tech" data-ico="css3">CSS3</span>
+          </div>
       </div>
       <div class="card pad">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="12" r="2.2"/><path d="M8 7l8 4M8 17l8-4"/></svg></span>
         <p class="cat">Models</p>
         <h3>Machine Learning and Vision</h3>
-        <p>TensorFlow · Keras · scikit-learn · OpenCV · YOLOv8 · Roboflow · Google Colab</p>
-        <p class="doing">Sequential and ensemble model development, class-imbalance handling, dataset
-          annotation, detection filtering, performance benchmarking</p>
+                  <div class="techs">
+            <span class="tech" data-ico="tensorflow">TensorFlow</span>
+            <span class="tech" data-ico="keras">Keras</span>
+            <span class="tech" data-ico="scikit-learn">scikit-learn</span>
+            <span class="tech" data-ico="opencv">OpenCV</span>
+            <span class="tech" data-ico="yolov8">YOLOv8</span>
+            <span class="tech" data-ico="roboflow">Roboflow</span>
+            <span class="tech" data-ico="google-colab">Google Colab</span>
+          </div>
       </div>
       <div class="card pad">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
         <p class="cat">Interfaces</p>
         <h3>Software and Web</h3>
-        <p>Flask · FastAPI · Streamlit · Jinja2 · Bootstrap</p>
-        <p class="doing">REST API design, modular application architecture, client- and server-side
-          validation</p>
+                  <div class="techs">
+            <span class="tech" data-ico="flask" data-plate>Flask</span>
+            <span class="tech" data-ico="fastapi">FastAPI</span>
+            <span class="tech" data-ico="streamlit">Streamlit</span>
+            <span class="tech" data-ico="jinja2" data-plate>Jinja2</span>
+            <span class="tech" data-ico="bootstrap">Bootstrap</span>
+          </div>
       </div>
       <div class="card pad">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
         <p class="cat">Hardware</p>
         <h3>Embedded Engineering</h3>
-        <p>ESP32 · Arduino · UART · SPI · I²C</p>
-        <p class="doing">Sensor and servo interfacing, circuit design, technical drafting in AutoCAD, PCB
-          layout and etching, breadboard prototyping, soldering</p>
+                  <div class="techs">
+            <span class="tech" data-ico="esp32">ESP32</span>
+            <span class="tech" data-ico="arduino">Arduino</span>
+          </div>
       </div>
       <div class="card pad">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="3"/><path d="M9 17l1.5 2.5h3L15 17"/><path d="M8.5 12h.01M15.5 12h.01"/></svg></span>
         <p class="cat">Immersive</p>
         <h3>Virtual Reality</h3>
-        <p>Unity · Meta XR SDK · OpenXR · Meta Voice SDK</p>
-        <p class="doing">Immersive application architecture, per-eye stimulus rendering, voice and gesture
-          interaction</p>
+                  <div class="techs">
+            <span class="tech" data-ico="unity" data-plate>Unity</span>
+            <span class="tech" data-ico="meta-xr-sdk">Meta XR SDK</span>
+            <span class="tech" data-ico="openxr">OpenXR</span>
+            <span class="tech" data-ico="meta-voice-sdk" data-plate>Meta Voice SDK</span>
+          </div>
       </div>
       <div class="card pad">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
         <p class="cat">Pipelines</p>
         <h3>Data Engineering</h3>
-        <p>pandas · NumPy · SQLite · Hadoop HDFS · Plotly</p>
-        <p class="doing">Relational schema design, ETL pipeline development, analytics dashboards</p>
+                  <div class="techs">
+            <span class="tech" data-ico="pandas">pandas</span>
+            <span class="tech" data-ico="numpy">NumPy</span>
+            <span class="tech" data-ico="sqlite">SQLite</span>
+            <span class="tech" data-ico="hadoop">Hadoop HDFS</span>
+            <span class="tech" data-ico="plotly" data-plate>Plotly</span>
+          </div>
       </div>
       <div class="card pad">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5a5 5 0 0 0-6.6 6.6L3 15v6h6l4.9-4.9a5 5 0 0 0 6.6-6.6l-3.3 3.3-2.8-2.8z"/></svg></span>
         <p class="cat">Tooling</p>
         <h3>Platforms and Tools</h3>
-        <p>Git · GitHub · Arduino IDE · PyInstaller · Ubuntu Server · Oracle VirtualBox</p>
+                  <div class="techs">
+            <span class="tech" data-ico="git">Git</span>
+            <span class="tech" data-ico="github" data-plate>GitHub</span>
+            <span class="tech" data-ico="arduino-ide">Arduino IDE</span>
+            <span class="tech" data-ico="ubuntu">Ubuntu Server</span>
+            <span class="tech" data-ico="virtualbox">Oracle VirtualBox</span>
+          </div>
       </div>
-    </div>
+</div>
 
     <div class="cols">
       <div>
         <p class="label">Education</p>
         <div class="fact">
-          <span class="ico sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-4 10 4-10 4z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M21 9v6"/></svg></span>
+          <span class="ico sm seal"><img src="images/icons/bsu.png" alt="Batangas State University seal"></span>
           <div>
             <p class="strong">BS Computer Engineering</p>
             <p class="muted">Batangas State University – The National Engineering University, Alangilan Campus<br>August 2023 – Present</p>
           </div>
         </div>
         <div class="fact">
-          <span class="ico sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h6a2.5 2.5 0 0 1 2 2.5a2.5 2.5 0 0 1 2-2.5h6v13h-6a2.5 2.5 0 0 0-2 2.5a2.5 2.5 0 0 0-2-2.5H4z"/><path d="M12 7v13"/></svg></span>
+          <span class="ico sm seal"><img src="images/icons/alangilan-shs.png" alt="Alangilan Senior High School logo"></span>
           <div>
             <p class="strong">STEM Strand, Senior High School</p>
             <p class="muted">Alangilan Senior High School, Batangas City<br>S.Y. 2021 – 2023</p>
@@ -541,7 +844,6 @@
           <li>With High Honors, Grade 11 · S.Y. 2021–2022</li>
           <li>Consistent Honor Student · 2017–2023</li>
           <li>EBD Scholar, City Government of Batangas · 2023 – Present</li>
-          <li>Educational Assistance Program, Office of the 4th District Representative (Rosario, Batangas) · 2023 – Present</li>
         </ul>
       </div>
     </div>
@@ -558,19 +860,18 @@
     <p class="sec-sub">Eleven technical seminars attended across 2026.</p>
 
     <ul class="chips">
-      <li><span>November 2026</span>Technology Shaping Your Career, Cybersecurity, and Blockchain</li>
       <li><span>November 2026</span>CIRCUIT V2.0 x Tiered System: Prepare and Level Up!<em>Computer Engineering Students’ Organization (CURSOR) — Batangas State University, The National Engineering University</em></li>
       <li><span>November 2026</span>CPET BISEG: DAGITAB, held via Zoom<em>Computer Engineering Students’ Organization (CURSOR) — Batangas State University, The National Engineering University</em></li>
-      <li><span>October 2026</span>Beyond the Prompt: Engineering Reliable AI-Assisted Software from Concept to Deployment</li>
+      <li><span>November 2026</span>Technology Shaping Your Career, Cybersecurity, and Blockchain</li>
       <li><span>October 2026</span>From Signals to Intelligence: Engineering Cloud Data Pipelines for Real-World Systems</li>
+      <li><span>October 2026</span>Beyond the Prompt: Engineering Reliable AI-Assisted Software from Concept to Deployment</li>
       <li><span>October 2026</span>Techcellence V3.0: Beyond Boundaries<em>Computer Engineering Students’ Organization (CURSOR) — Batangas State University, The National Engineering University</em></li>
-      <li><span>September 2026</span>Vibing the Real World: Computer Engineers in Data and AI</li>
       <li><span>September 2026</span>Code, Cry, Query: The Backend Survival Pack</li>
-      <li><span>September 2026</span>Git Push: Career From Paper Coding to Production-Ready Engineering</li>
       <li><span>September 2026</span>Cap, Gown, Now What? The Real Hello World Starter Pack</li>
+      <li><span>September 2026</span>Vibing the Real World: Computer Engineers in Data and AI</li>
+      <li><span>September 2026</span>Git Push: Career From Paper Coding to Production-Ready Engineering</li>
       <li><span>January 2026</span>emPOWER College-Wide Training Rollout</li>
     </ul>
-  </div>
 </section>
 
 <!-- ======================= 06 CONTACT ======================= -->

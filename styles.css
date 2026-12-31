@@ -690,6 +690,13 @@ img { max-width: 100%; display: block; }
 .card {
   position: relative;
   flex: 1 1 440px;
+}
+
+/* Work runs one project per row. Two across meant an open write-up either
+   reflowed the grid or left the documentation at 412px; a full-width card
+   does neither — it only grows taller, and the images get the whole width. */
+#work .grid > .card {
+  flex: 1 1 100%;
   min-width: 0;
   background: rgba(var(--card), var(--card-a));
   -webkit-backdrop-filter: blur(8px);
@@ -884,8 +891,10 @@ details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px);
 }
 
 /* skills cards */
-.card.pad { flex: 1 1 300px; }
-.skills { margin-bottom: 56px; }
+.card.pad { flex: 1 1 320px; }
+/* chips need more air between cards than the default grid gap gives */
+.skills.grid { gap: 46px 34px; }
+.skills { margin-bottom: 64px; }
 .skills h3 { font-size: 19px; padding-right: 0; }
 .skills .cat { padding-right: 0; }
 .skills p { line-height: 1.85; }
@@ -944,6 +953,47 @@ details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px);
 }
 
 .ico.sm svg { width: 17px; height: 17px; }
+
+/* school seals in Education: shown on a white disc, because their outer
+   lettering is fine black type that would vanish on the dark theme */
+.ico.sm.seal {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  overflow: hidden;
+  padding: 0;
+  width: 38px;
+  height: 38px;
+}
+
+.ico.sm.seal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* a logo that is not a round seal: keep its shape, never crop it, and sit it
+   on the same light plate, since its outline is dark navy and would otherwise
+   dissolve into the dark theme */
+.ico.sm.seal.sq {
+  border-radius: 9px;
+  padding: 1px;
+  display: flex;
+  box-sizing: border-box;
+  /* same 38x38 plate as the ICpEP seal */
+  width: 38px;
+  height: 38px;
+}
+
+.ico.sm.seal.sq img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  margin: auto;
+}
 
 /* ---------- recognition list ---------- */
 .awards {
@@ -1006,76 +1056,338 @@ details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px);
   color: var(--faint);
 }
 
+/* ---------- project documentation carousel ----------
+   One image at a time with arrows either side of a counter. Slides whose
+   file is missing show the filename they are waiting for, so the slots can
+   live in the markup before the pictures exist. */
+.gal { margin-top: 22px; }
+
+.gal .label { margin: 0 0 10px; }
+
+.gal-view {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(var(--band), 0.55);
+  /* The frame holds its shape before any image arrives. Without this it
+     collapses to nothing while the files are still downloading, and the
+     carousel looks broken on a slow connection. */
+  aspect-ratio: 16 / 9;
+}
+
+.gal-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.gal-track figure {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+}
+
+.gal-track img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* contain, not cover: documentation must not be cropped */
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+/* a slide with no file yet */
+.gal-track figure.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+}
+
+.gal-track figure.empty span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--faint);
+  word-break: break-all;
+}
+
+.gal-track figure.empty span b {
+  display: block;
+  font-family: 'DM Sans', Inter, sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--a) 80%, var(--text));
+  margin-bottom: 6px;
+}
+
+/* --- arrows and counter --- */
+/* ---------- full-size viewer ----------
+   The card keeps a fixed width so opening a write-up never reflows the
+   grid; this is how a reader gets a large view of the documentation. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: rgba(8, 5, 16, 0.92);
+  backdrop-filter: blur(6px);
+  cursor: zoom-out;
+  animation: lbIn 0.18s ease;
+}
+
+@keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px; right: 20px;
+  width: 40px; height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox { animation: none; }
+}
+
+/* ---------- technology chips ---------- */
+.techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px 12px;
+  margin: 20px 0 0 !important;
+}
+
+.tech {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--a) 4%, transparent);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text);
+  white-space: nowrap;
+  transition: border-color .18s ease, transform .18s ease;
+}
+
+.tech:hover {
+  border-color: color-mix(in srgb, var(--a) 45%, var(--line));
+  transform: translateY(-1px);
+}
+
+/* the logo is optional: script.js strips the <img> when no file is present,
+   and the chip then sits flush as a text-only pill */
+.tech-ico {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+/* the logo is optional: a chip without one keeps even padding */
+.tech.has-ico { padding-left: 10px; }
+
+@media (max-width: 560px) {
+  .techs { gap: 10px 9px; margin-top: 16px !important; }
+  .tech { font-size: 12.5px; padding: 8px 13px; }
+}
+
+/* a few logos are black line art (Flask, Jinja). They vanish against the
+   dark theme, so those sit on a small light plate; everything else is
+   coloured enough to read on either background. */
+[data-theme="dark"] .tech[data-plate] .tech-ico {
+  width: 14px;
+  height: 14px;
+  padding: 2px;
+  box-sizing: content-box;
+  background: #f4f2f8;
+  border-radius: 4px;
+}
+
+/* a caveat under a gallery, where the screenshots need one */
+.gal-note {
+  margin: 12px 0 0 !important;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--a) 22%, var(--line));
+  background: color-mix(in srgb, var(--a) 6%, transparent);
+  /* matches the .stack line: same family, size, colour and leading */
+  font-size: 13px !important;
+  color: var(--faint) !important;
+  line-height: 1.8 !important;
+  text-align: left !important;
+}
+
+.gal-hint {
+  margin: 8px 0 0 !important;
+  font-size: 12px;
+  color: var(--faint);
+  text-align: center;
+}
+
+.gal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.gal-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(var(--card), var(--card-a));
+  color: var(--a);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.gal-btn svg { width: 17px; height: 17px; }
+
+.gal-btn:hover {
+  border-color: color-mix(in srgb, var(--a) 55%, var(--line));
+  transform: translateY(-1px);
+}
+
+.gal-btn:focus-visible {
+  outline: 2px solid var(--a);
+  outline-offset: 2px;
+}
+
+.gal-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  min-width: 46px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gal-track { transition: none; }
+}
+
 /* ---------- about ---------- */
-.about { display: flex; flex-wrap: wrap; gap: 56px; }
-.about-text { flex: 999 1 520px; min-width: 0; }
+/* About runs wider than the rest of the page. Both columns gain width, so
+   the paragraphs grow shorter while the print grows taller — which is what
+   lets the photo finish below the text rather than stopping short of it. */
+#about > .wrap { max-width: 1320px; }
+.about { display: flex; flex-wrap: wrap; gap: 48px; }
+.about-text { flex: 1 1 580px; min-width: 0; }
 .about-text .sec-head { margin-bottom: 32px; }
 .about-text p { font-size: 17px; color: var(--soft); margin-bottom: 22px; }
 
-.about-side { flex: 1 1 290px; min-width: 0; }
+/* wider than a sidebar: the print is meant to hold the column, running
+   from the heading line down past the last paragraph */
+.about-side { flex: 1 1 560px; min-width: 0; }
 
-.portrait {
+/* ---------- taped photo ----------
+   A print taped to the page: white stock, a strip of tape across one
+   corner, and a handwritten line underneath. The frame stays white in both
+   themes, because that is what makes it read as a photograph rather than
+   another panel of the interface. */
+.snap {
+  position: relative;
+  /* no top margin: the frame starts level with the section heading */
+  margin: 0 auto 30px;
+  /* when the column wraps under the text on a tablet, the frame would
+     otherwise stretch the full page width */
+  max-width: 560px;
+  padding: 13px 13px 0;
+  /* the frame follows the theme rather than staying white */
+  background: rgba(var(--card), 0.98);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  transform: rotate(-2.4deg);
+  box-shadow: 0 24px 46px var(--shadow);
+}
+
+/* the tape, torn-looking at both ends */
+.tape {
+  position: absolute;
+  top: -15px; left: 50%;
+  width: 118px;
+  height: 30px;
+  transform: translateX(-52%) rotate(-3.5deg);
+  background: color-mix(in srgb, var(--c3) 72%, transparent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  /* the ragged ends a torn strip has */
+  clip-path: polygon(
+    2% 8%, 12% 0, 26% 9%, 42% 2%, 58% 10%, 74% 1%, 88% 9%, 100% 3%,
+    98% 94%, 86% 100%, 71% 92%, 55% 99%, 40% 91%, 25% 100%, 11% 93%, 0 98%);
+  opacity: 0.88;
+}
+
+/* the photo sits on light stock, as a print does */
+.snap-photo {
+  /* breathing room above the head, or the crown sits on the frame edge */
+  padding-top: 20px;
+  background: rgba(var(--band), 0.72);
+  overflow: hidden;
+}
+
+.snap-photo img {
+  display: block;
   width: 100%;
-  height: auto;          /* the box is exactly the photo, no padding */
-  display: block;
-  margin-bottom: 22px;
-
-  /* The white sticker stroke is baked into the PNG itself, so it stays
-     smooth around the hair. The shadow here lifts it off the page. */
-  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
-
-  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+  height: auto;
+  /* no fade here: on light stock a print ends at its own edge, and a
+     gradient over the jacket reads as a smudge rather than a crop */
 }
 
-[data-theme="light"] .portrait {
-  /* on paper the white stroke needs its own edge, or it disappears */
-  filter:
-    drop-shadow( 1px  0   0 rgba(60, 30, 120, 0.16))
-    drop-shadow(-1px  0   0 rgba(60, 30, 120, 0.16))
-    drop-shadow( 0    1px 0 rgba(60, 30, 120, 0.16))
-    drop-shadow( 0   -1px 0 rgba(60, 30, 120, 0.16))
-    drop-shadow(0 16px 26px rgba(60, 30, 120, 0.20));
-}
-
-/* who this is — the page should say the name beside the face */
-.whoami {
+/* the handwritten line along the wide bottom border */
+.snap figcaption {
+  padding: 15px 10px 17px;
   text-align: center;
-  margin: -4px 0 20px !important;
-}
-
-.whoami strong {
-  display: block;
-  /* the same family and weight as every other heading on the page */
-  font-family: 'Space Grotesk', Inter, sans-serif;
-  font-size: 22px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13.5px;
   font-weight: 700;
   text-transform: uppercase;
-  /* headings sit at -0.02em; caps need a touch more room than lowercase
-     or the letters collide, so this opens it only slightly */
-  letter-spacing: 0.005em;
-  line-height: 1.22;
+  /* caps in a monospace face need the extra room or they read as a block */
+  letter-spacing: 0.08em;
+  line-height: 1.3;
   color: var(--text);
 }
 
-.whoami span {
-  display: block;
-  margin-top: 7px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+/* the shell prompt, in the section's own accent */
+.snap figcaption .prompt {
   color: var(--a);
+  font-weight: 700;
+  margin-right: 4px;
 }
 
-.whoami::after {
-  content: '';
-  display: block;
-  width: 46px;
-  height: 2px;
-  margin: 14px auto 0;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--c2), var(--c3));
+@media (prefers-reduced-motion: reduce) {
+  .snap { transform: none; }
 }
 
 .facts {
