@@ -223,10 +223,19 @@ if (reduce || !('IntersectionObserver' in window)) {
       entry.target.classList.add('in');
       io.unobserve(entry.target);
     });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    /* A positive bottom margin starts the reveal just BEFORE the element
+       scrolls into view, so it has finished by the time you can see it.
+       A negative one, which is what this used to have, makes you watch an
+       empty gap first. threshold 0 fires on the first pixel, which matters
+       for cards taller than a phone screen. */
+  }, { rootMargin: '0px 0px 15% 0px', threshold: 0 });
+
+  /* The stagger only reads well across a row. In one column it just delays
+     each card for no reason, so it is dropped on narrow screens. */
+  var stagger = window.innerWidth > 640 ? 70 : 0;
 
   targets.forEach(function (el, i) {
-    el.style.transitionDelay = (i % 4) * 70 + 'ms';
+    el.style.transitionDelay = (i % 4) * stagger + 'ms';
     io.observe(el);
   });
 }
@@ -444,16 +453,39 @@ document.querySelectorAll('.gal').forEach(function (gal) {
     if (e.key === 'ArrowRight') { show(index + 1); e.preventDefault(); }
   });
 
-  /* swipe. 40px is past an accidental drag but short of a deliberate scroll */
-  var x0 = null, y0 = null;
-  track.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
-  track.addEventListener('pointerup', function (e) {
-    if (x0 === null) return;
-    var dx = e.clientX - x0, dy = e.clientY - y0;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
-    x0 = y0 = null;
+  /* Swipe. 40px is past an accidental drag but short of a deliberate scroll.
+     The distance is measured from the last pointermove rather than from the
+     coordinates on pointerup, because a browser that decides mid-gesture that
+     it owns the drag sends pointercancel and no pointerup at all. Reading only
+     pointerup meant those swipes were swallowed in silence. Settling on cancel
+     and on leave as well is what makes it fire every time; a vertical scroll
+     still cannot trigger it, because the horizontal distance has to be the
+     larger of the two. */
+  var x0 = null, y0 = null, lx = null, ly = null;
+
+  track.addEventListener('pointerdown', function (e) {
+    x0 = lx = e.clientX;
+    y0 = ly = e.clientY;
   });
-  track.addEventListener('pointercancel', function () { x0 = y0 = null; });
+
+  track.addEventListener('pointermove', function (e) {
+    if (x0 === null) return;
+    lx = e.clientX;
+    ly = e.clientY;
+  });
+
+  function endSwipe() {
+    if (x0 === null) return;
+    var dx = lx - x0, dy = ly - y0;
+    x0 = y0 = lx = ly = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      show(index + (dx < 0 ? 1 : -1));
+    }
+  }
+
+  track.addEventListener('pointerup', endSwipe);
+  track.addEventListener('pointercancel', endSwipe);
+  track.addEventListener('pointerleave', endSwipe);
 
   show(0);
 });
